@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Login — Bichinho Manhoso</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#e6007e", "accent-yellow": "#ffed00", "background-dark": "#101b22" },
+                    fontFamily: { "display": ["Plus Jakarta Sans", "sans-serif"] }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        :root { --primary-color: #e6007e; --accent-yellow: #ffed00; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .tab-active { border-bottom: 3px solid var(--primary-color); color: var(--primary-color); }
+  .input-field {
+    @apply w-full rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-4 text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:border-[var(--primary-color)] focus:ring-0 focus:outline-none transition-colors;
+  }
+  .error-msg { @apply text-red-500 text-xs font-semibold mt-1 hidden; }
+  .error-msg.show { display: block; }
+</style>
+</head>
+
+<body
+    class="bg-gradient-to-br from-pink-50 via-white to-yellow-50 dark:from-slate-900 dark:via-background-dark dark:to-slate-900 min-h-screen font-display flex flex-col">
+
+    <!-- Header link voltar -->
+    <header class="py-4 px-6">
+        <a href="index.html"
+            class="inline-flex items-center gap-2 text-[var(--primary-color)] hover:opacity-70 transition-opacity font-bold text-sm">
+            <span class="material-symbols-outlined text-lg">arrow_back</span>
+            Voltar para a loja
+        </a>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-4 py-8">
+        <div class="w-full max-w-md">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <img src="logo.png" alt="Bichinho Manhoso" class="h-24 w-auto object-contain mx-auto mb-3" />
+                <p class="text-slate-500 dark:text-slate-400 text-sm">O melhor para o seu pet 🐾</p>
+            </div>
+
+            <!-- Card -->
+            <div
+                class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 overflow-hidden">
+                <!-- Tabs -->
+                <div class="flex border-b border-slate-200 dark:border-slate-800">
+                    <button id="tab-login" onclick="switchTab('login')"
+                        class="tab-active flex-1 py-4 text-sm font-bold transition-colors text-center">
+                        Entrar
+                    </button>
+                    <button id="tab-register" onclick="switchTab('register')"
+                        class="flex-1 py-4 text-sm font-bold text-slate-500 dark:text-slate-400 transition-colors text-center hover:text-[var(--primary-color)]">
+                        Criar Conta
+                    </button>
+                </div>
+
+                <div class="p-8">
+                    <!-- LOGIN FORM -->
+                    <form id="form-login" onsubmit="handleLogin(event)" novalidate>
+                        <div class="space-y-5">
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">E-mail</label>
+                                <input id="login-email" type="email" class="input-field" placeholder="seu@email.com" />
+                                <p id="err-login-email" class="error-msg">Informe um e-mail válido.</p>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Senha</label>
+                                <div class="relative">
+                                    <input id="login-password" type="password" class="input-field pr-12"
+                                        placeholder="Sua senha" />
+                                    <button type="button" onclick="togglePwd('login-password', this)"
+                                        class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[var(--primary-color)]">
+                                        <span class="material-symbols-outlined text-xl">visibility</span>
+                                    </button>
+                                </div>
+                                <p id="err-login-password" class="error-msg">Senha deve ter pelo menos 6 caracteres.</p>
+                            </div>
+                            <div class="flex justify-end">
+                                <a href="#"
+                                    class="text-xs text-[var(--primary-color)] font-semibold hover:underline">Esqueci
+                                    minha senha</a>
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-[var(--primary-color)] hover:brightness-110 text-white font-extrabold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined">login</span>
+                                Entrar
+                            </button>
+                        </div>
+                        <div class="mt-6 relative flex items-center gap-3">
+                            <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+                            <span class="text-xs text-slate-400 font-semibold">ou continue com</span>
+                            <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+                        </div>
+                        <div class="mt-4 grid grid-cols-2 gap-3">
+                            <button type="button" onclick="socialLogin('Google')"
+                                class="flex items-center justify-center gap-2 border-2 border-slate-200 dark:border-slate-700 rounded-xl py-3 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:border-[var(--primary-color)] transition-colors">
+                                <span class="text-red-500">G</span> Google
+                            </button>
+                            <button type="button" onclick="socialLogin('Facebook')"
+                                class="flex items-center justify-center gap-2 border-2 border-slate-200 dark:border-slate-700 rounded-xl py-3 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:border-[var(--primary-color)] transition-colors">
+                                <span class="text-blue-600">f</span> Facebook
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- REGISTER FORM -->
+                    <form id="form-register" onsubmit="handleRegister(event)" novalidate class="hidden">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Nome
+                                    completo</label>
+                                <input id="reg-name" type="text" class="input-field" placeholder="Seu nome" />
+                                <p id="err-reg-name" class="error-msg">Informe seu nome.</p>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">E-mail</label>
+                                <input id="reg-email" type="email" class="input-field" placeholder="seu@email.com" />
+                                <p id="err-reg-email" class="error-msg">Informe um e-mail válido.</p>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Senha</label>
+                                <div class="relative">
+                                    <input id="reg-password" type="password" class="input-field pr-12"
+                                        placeholder="Mínimo 6 caracteres" />
+                                    <button type="button" onclick="togglePwd('reg-password', this)"
+                                        class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[var(--primary-color)]">
+                                        <span class="material-symbols-outlined text-xl">visibility</span>
+                                    </button>
+                                </div>
+                                <p id="err-reg-password" class="error-msg">Senha deve ter pelo menos 6 caracteres.</p>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Confirmar
+                                    Senha</label>
+                                <input id="reg-confirm" type="password" class="input-field"
+                                    placeholder="Repita a senha" />
+                                <p id="err-reg-confirm" class="error-msg">As senhas não coincidem.</p>
+                            </div>
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input id="reg-terms" type="checkbox"
+                                    class="mt-0.5 rounded border-slate-300 text-[var(--primary-color)]" />
+                                <span class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                    Li e aceito os <a href="#"
+                                        class="text-[var(--primary-color)] font-semibold hover:underline">Termos de
+                                        Uso</a> e a
+                                    <a href="#"
+                                        class="text-[var(--primary-color)] font-semibold hover:underline">Política de
+                                        Privacidade</a>
+                                </span>
+                            </label>
+                            <p id="err-reg-terms" class="error-msg">Aceite os termos para continuar.</p>
+                            <button type="submit"
+                                class="w-full bg-[var(--primary-color)] hover:brightness-110 text-white font-extrabold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined">person_add</span>
+                                Criar Minha Conta
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Segurança -->
+            <div class="mt-6 flex items-center justify-center gap-2 text-xs text-slate-400">
+                <span class="material-symbols-outlined text-base">lock</span>
+                Conexão segura e criptografada SSL
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switchTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+            document.getElementById('form-register').classList.toggle('hidden', isLogin);
+            document.getElementById('tab-login').classList.toggle('tab-active', isLogin);
+            document.getElementById('tab-login').classList.toggle('text-slate-500', !isLogin);
+            document.getElementById('tab-register').classList.toggle('tab-active', !isLogin);
+            document.getElementById('tab-register').classList.toggle('text-slate-500', isLogin);
+        }
+
+        function togglePwd(id, btn) {
+            const input = document.getElementById(id);
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        function showError(id, show) {
+            document.getElementById(id).classList.toggle('show', show);
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            let valid = true;
+
+            showError('err-login-email', !isValidEmail(email));
+            if (!isValidEmail(email)) valid = false;
+
+            showError('err-login-password', password.length < 6);
+            if (password.length < 6) valid = false;
+
+            if (valid) {
+                // Simulação: salva no localStorage e redireciona
+                localStorage.setItem('bm_user', JSON.stringify({ email, name: email.split('@')[0] }));
+                showSuccess('Login realizado com sucesso! Bem-vindo de volta 🐾');
+                setTimeout(() => window.location.href = 'index.html', 1500);
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            const terms = document.getElementById('reg-terms').checked;
+            let valid = true;
+
+            showError('err-reg-name', !name);
+            if (!name) valid = false;
+
+            showError('err-reg-email', !isValidEmail(email));
+            if (!isValidEmail(email)) valid = false;
+
+            showError('err-reg-password', password.length < 6);
+            if (password.length < 6) valid = false;
+
+            showError('err-reg-confirm', password !== confirm);
+            if (password !== confirm) valid = false;
+
+            showError('err-reg-terms', !terms);
+            if (!terms) valid = false;
+
+            if (valid) {
+                localStorage.setItem('bm_user', JSON.stringify({ email, name }));
+                showSuccess(`Conta criada! Bem-vindo(a), ${name}! 🐾`);
+                setTimeout(() => window.location.href = 'index.html', 1500);
+            }
+        }
+
+        function socialLogin(provider) {
+            showSuccess(`Conectando com ${provider}... (simulação)`);
+            setTimeout(() => window.location.href = 'index.html', 1500);
+        }
+
+        function showSuccess(msg) {
+            const div = document.createElement('div');
+            div.className = 'fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-green-600 text-white font-bold px-6 py-3 rounded-xl shadow-xl text-sm';
+            div.textContent = msg;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 2000);
+        }
+    </script>
+</body>
+
+</html>

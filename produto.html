@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Produto — Bichinho Manhoso</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#e6007e",
+            "accent-yellow": "#ffed00",
+            "background-dark": "#101b22",
+          },
+          fontFamily: { "display": ["Plus Jakarta Sans", "sans-serif"] },
+        },
+      },
+    }
+  </script>
+  <style type="text/tailwindcss">
+    :root { --primary-color: #e6007e; --accent-yellow: #ffed00; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; }
+</style>
+</head>
+
+<body class="bg-slate-50 dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen">
+
+  <!-- Header compacto -->
+  <header
+    class="sticky top-0 z-50 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16 gap-4">
+      <a href="index.html"
+        class="flex items-center gap-2 text-[var(--primary-color)] hover:opacity-80 transition-opacity">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span class="font-bold text-sm hidden sm:block">Voltar para a loja</span>
+      </a>
+      <div class="flex items-center">
+        <a href="index.html">
+          <img src="logo.png" alt="Bichinho Manhoso" class="h-10 w-auto object-contain" />
+        </a>
+      </div>
+      <button
+        class="open-cart-btn relative flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-[var(--primary-color)] transition-colors">
+        <span class="material-symbols-outlined text-2xl">shopping_cart</span>
+        <span
+          class="cart-count-badge hidden absolute -top-1 -right-1 bg-[var(--accent-yellow)] text-slate-900 text-[10px] font-black rounded-full size-4 flex items-center justify-center border border-white">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Produto -->
+  <main class="max-w-5xl mx-auto px-4 md:px-8 py-10">
+    <!-- Breadcrumb -->
+    <nav class="text-xs text-slate-400 mb-6 flex items-center gap-1">
+      <a href="index.html" class="hover:text-[var(--primary-color)]">Início</a>
+      <span>›</span>
+      <span id="breadcrumb-cat" class="hover:text-[var(--primary-color)] cursor-pointer">Produtos</span>
+      <span>›</span>
+      <span id="breadcrumb-name" class="text-slate-600 dark:text-slate-300 line-clamp-1">Carregando...</span>
+    </nav>
+
+    <div
+      class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+        <!-- Imagem -->
+        <div class="bg-slate-50 dark:bg-slate-800 flex items-center justify-center p-8 min-h-[300px] relative">
+          <div id="discount-badge"
+            class="hidden absolute top-4 left-4 bg-[var(--accent-yellow)] text-slate-900 text-sm font-black px-3 py-1 rounded-lg uppercase">
+          </div>
+          <img id="product-img" src="" alt="Produto"
+            class="max-h-72 max-w-full object-contain transition-transform hover:scale-105 duration-300" />
+        </div>
+
+        <!-- Detalhes -->
+        <div class="p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <h1 id="product-name" class="text-2xl font-black text-slate-800 dark:text-white leading-tight">Carregando...
+            </h1>
+
+            <div class="flex items-center gap-2">
+              <div class="flex text-[var(--accent-yellow)]">
+                ★★★★<span class="text-slate-300">★</span>
+              </div>
+              <span class="text-xs text-slate-400">(47 avaliações)</span>
+            </div>
+
+            <div class="space-y-1">
+              <p id="product-original-price" class="text-sm text-slate-400 line-through"></p>
+              <div class="flex items-baseline gap-2">
+                <span class="text-xs font-bold text-[var(--primary-color)]">R$</span>
+                <span id="product-price" class="text-4xl font-black text-[var(--primary-color)]">0,00</span>
+              </div>
+              <p id="product-installment" class="text-xs text-slate-500"></p>
+            </div>
+
+            <div
+              class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl px-4 py-3 flex items-center gap-2">
+              <span class="material-symbols-outlined text-green-600 text-lg">local_shipping</span>
+              <p class="text-sm text-green-700 dark:text-green-400 font-semibold">Frete Grátis para todo o Brasil!</p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Quantidade -->
+            <div class="flex items-center gap-3">
+              <span class="text-sm font-semibold text-slate-600 dark:text-slate-400">Quantidade:</span>
+              <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2">
+                <button id="qty-minus"
+                  class="w-6 h-6 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-[var(--primary-color)] font-bold text-lg leading-none transition-colors">−</button>
+                <span id="qty-display" class="font-bold w-6 text-center text-slate-800 dark:text-white">1</span>
+                <button id="qty-plus"
+                  class="w-6 h-6 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-[var(--primary-color)] font-bold text-lg leading-none transition-colors">+</button>
+              </div>
+            </div>
+
+            <!-- Botão principal -->
+            <button id="add-to-cart-btn"
+              class="w-full bg-[var(--primary-color)] hover:brightness-110 text-white font-extrabold py-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg text-lg">
+              <span class="material-symbols-outlined">shopping_cart</span>
+              Adicionar ao Carrinho
+            </button>
+
+            <!-- Botão favorito -->
+            <button
+              class="favorite-btn w-full border-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold py-3 rounded-xl hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition-all flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined">favorite</span>
+              Adicionar aos Favoritos
+            </button>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="grid grid-cols-3 gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex flex-col items-center gap-1 text-center">
+              <span class="material-symbols-outlined text-[var(--primary-color)] text-xl">verified_user</span>
+              <span class="text-[10px] text-slate-500 font-semibold leading-tight">Compra Segura</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 text-center">
+              <span class="material-symbols-outlined text-[var(--primary-color)] text-xl">replay</span>
+              <span class="text-[10px] text-slate-500 font-semibold leading-tight">Troca Grátis</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 text-center">
+              <span class="material-symbols-outlined text-[var(--primary-color)] text-xl">credit_card</span>
+              <span class="text-[10px] text-slate-500 font-semibold leading-tight">Até 10x s/ juros</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Descrição -->
+    <div class="mt-8 bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-100 dark:border-slate-800">
+      <h2 class="text-lg font-black text-slate-800 dark:text-white mb-4">Descrição do Produto</h2>
+      <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
+        Produto de alta qualidade, selecionado cuidadosamente para o bem-estar e felicidade do seu pet. Desenvolvido com
+        os melhores ingredientes e materiais, garantindo saúde, segurança e diversão para o seu melhor amigo. 🐾
+      </p>
+      <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <li class="flex items-center gap-2"><span
+            class="material-symbols-outlined text-green-500 text-base">check_circle</span> Produto original com garantia
+        </li>
+        <li class="flex items-center gap-2"><span
+            class="material-symbols-outlined text-green-500 text-base">check_circle</span> Embalagem protetora para
+          transporte</li>
+        <li class="flex items-center gap-2"><span
+            class="material-symbols-outlined text-green-500 text-base">check_circle</span> Nota fiscal eletrônica
+          inclusa</li>
+        <li class="flex items-center gap-2"><span
+            class="material-symbols-outlined text-green-500 text-base">check_circle</span> Aprovado por especialistas
+          veterinários</li>
+      </ul>
+    </div>
+  </main>
+
+  <script src="cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Cart.init();
+
+      // Open cart btn
+      document.querySelectorAll('.open-cart-btn').forEach(btn => {
+        btn.addEventListener('click', () => Cart.openDrawer());
+      });
+
+      // Favorite toggle
+      document.querySelectorAll('.favorite-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            const filled = icon.style.fontVariationSettings?.includes('1');
+            icon.style.fontVariationSettings = filled ? "'FILL' 0" : "'FILL' 1";
+            icon.style.color = filled ? '' : 'var(--primary-color)';
+          }
+        });
+      });
+
+      // Read URL params
+      const params = new URLSearchParams(window.location.search);
+      const name = params.get('name') || 'Produto Bichinho Manhoso';
+      const price = parseFloat(params.get('price')) || 0;
+      const img = params.get('img') || '';
+      const discount = parseInt(params.get('discount')) || 0;
+      const originalPrice = discount > 0 ? price / (1 - discount / 100) : null;
+
+      // Populate page
+      document.getElementById('product-name').textContent = name;
+      document.getElementById('breadcrumb-name').textContent = name.length > 40 ? name.substring(0, 40) + '...' : name;
+      document.getElementById('product-price').textContent = price.toFixed(2).replace('.', ',');
+
+      if (img) {
+        document.getElementById('product-img').src = img;
+        document.getElementById('product-img').alt = name;
+      }
+
+      if (discount > 0) {
+        document.getElementById('discount-badge').textContent = `${discount}% OFF`;
+        document.getElementById('discount-badge').classList.remove('hidden');
+        document.getElementById('product-original-price').textContent = `R$ ${originalPrice.toFixed(2).replace('.', ',')}`;
+      }
+
+      // Installments
+      const installments = Math.min(10, Math.floor(price / 10));
+      if (installments >= 2) {
+        const perInstall = (price / installments).toFixed(2).replace('.', ',');
+        document.getElementById('product-installment').textContent = `ou ${installments}x de R$ ${perInstall} s/ juros`;
+      }
+
+      // Quantity
+      let qty = 1;
+      const qtyDisplay = document.getElementById('qty-display');
+      document.getElementById('qty-minus').addEventListener('click', () => {
+        if (qty > 1) { qty--; qtyDisplay.textContent = qty; }
+      });
+      document.getElementById('qty-plus').addEventListener('click', () => {
+        if (qty < 99) { qty++; qtyDisplay.textContent = qty; }
+      });
+
+      // Add to cart
+      document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+        for (let i = 0; i < qty; i++) {
+          Cart.add({ name, price, img });
+        }
+        const btn = document.getElementById('add-to-cart-btn');
+        btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Adicionado!';
+        btn.classList.add('brightness-110');
+        setTimeout(() => {
+          btn.innerHTML = '<span class="material-symbols-outlined">shopping_cart</span> Adicionar ao Carrinho';
+          btn.classList.remove('brightness-110');
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+
+</html>

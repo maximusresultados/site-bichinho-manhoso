@@ -1,0 +1,9 @@
+.agent/
+.gemini/
+node_modules/
+task.md
+implementation_plan.md
+walkthrough.md
+*.webp
+*.png
+!logo.png

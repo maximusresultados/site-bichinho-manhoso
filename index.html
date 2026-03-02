@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta name="description"
+        content="Bichinho Manhoso - O melhor pet shop online. Rações, acessórios e produtos para cães, gatos e mais!" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Bichinho Manhoso - Pet Shop Online</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e6007e", // Vibrant pink from logo
+                        "accent-yellow": "#ffed00", // Bright yellow from logo outline
+                        "accent-orange": "#f97316",
+                        "accent-green": "#22c55e",
+                        "background-light": "#ffffff",
+                        "background-dark": "#101b22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        :root {
+            --primary-color: #e6007e;
+            --accent-yellow: #ffed00;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .logo-glow {
+            filter: drop-shadow(0 0 2px rgba(255, 237, 0, 0.5));
+        }
+    </style>
+</head>
+
+<body class="bg-white dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+    <div class="bg-[var(--primary-color)] text-white text-xs py-2 text-center font-bold">
+        Frete Grátis em compras acima de R$ 199 para todo o Brasil! 🐾
+    </div>
+    <header
+        class="sticky top-0 z-50 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="flex items-center justify-between h-24 gap-8">
+                <div class="flex items-center flex-shrink-0">
+                    <a href="index.html">
+                        <img src="logo.png" alt="Bichinho Manhoso" class="h-16 w-auto object-contain" />
+                    </a>
+                </div>
+                <div class="flex-1 max-w-2xl hidden md:block">
+                    <div class="relative group">
+                        <span
+                            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[var(--primary-color)] transition-colors">search</span>
+                        <input id="search-input"
+                            class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-transparent rounded-xl py-3 pl-12 pr-4 focus:border-[var(--primary-color)] focus:ring-0 text-slate-700 dark:text-slate-200 placeholder:text-slate-400"
+                            placeholder="O que seu pet precisa hoje?" type="text" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="login.html"
+                        class="flex flex-col items-center text-slate-600 dark:text-slate-300 hover:text-[var(--primary-color)] transition-colors">
+                        <span class="material-symbols-outlined">person</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider">Entrar</span>
+                    </a>
+                    <button
+                        class="flex flex-col items-center text-slate-600 dark:text-slate-300 hover:text-[var(--primary-color)] transition-colors relative">
+                        <span class="material-symbols-outlined">favorite</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider">Favoritos</span>
+                    </button>
+                    <button
+                        class="open-cart-btn flex flex-col items-center text-slate-600 dark:text-slate-300 hover:text-[var(--primary-color)] transition-colors relative">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        <span
+                            class="cart-count-badge hidden absolute -top-1 -right-1 bg-[var(--accent-yellow)] text-slate-900 text-[10px] font-black rounded-full size-4 flex items-center justify-center border border-white">0</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider">Carrinho</span>
+                    </button>
+                </div>
+            </div>
+            <nav class="flex items-center justify-between py-3 overflow-x-auto hide-scrollbar">
+                <div class="flex items-center gap-8 whitespace-nowrap">
+                    <a class="text-sm font-bold text-[var(--primary-color)] border-b-2 border-[var(--primary-color)] pb-1"
+                        href="#">Cachorros</a>
+                    <a class="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-[var(--primary-color)] transition-colors"
+                        href="#">Gatos</a>
+                    <a class="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-[var(--primary-color)] transition-colors"
+                        href="#">Pássaros</a>
+                    <a class="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-[var(--primary-color)] transition-colors"
+                        href="#">Peixes</a>
+                    <a class="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-[var(--primary-color)] transition-colors"
+                        href="#">Farmácia</a>
+                    <a class="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-[var(--primary-color)] transition-colors"
+                        href="#">Higiene</a>
+                    <a class="text-sm font-bold text-[var(--primary-color)] bg-[var(--accent-yellow)] px-3 py-1 rounded-full hover:opacity-90 transition-opacity flex items-center gap-1"
+                        href="#">
+                        <span class="material-symbols-outlined text-sm">sell</span> Ofertas
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main class="max-w-7xl mx-auto px-4 md:px-8 py-6 space-y-12">
+        <section class="relative h-[300px] md:h-[480px] rounded-2xl overflow-hidden group">
+            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style='background-image: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 70%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAjpYQl2sydOBxAltHHPbBt2OopbvH5yxIvhIAUikNkd4VatK5olUV-YTQZWyxc-YXZ87DlYvojQdie-9gUUy_5OQ1Cl4ozQRSatYNUqLBxWi0c3s6wJz5W7kdM5mlOhtFrJa8wcFJVtKR0H--ds1bJ9-laiMh1GdQkYJ4C9gljyP2HHgXfUNnVTmPfCmIVyEWl4rY79UHhbMEbRXAHbxqsmTprIuX7qT0cJGTFOzSEAlVxHjpR49g3f2XfHq8mmvEQU2kxB8SrWmYS");'>
+            </div>
+            <div class="relative h-full flex flex-col justify-center px-8 md:px-16 text-white max-w-2xl space-y-4">
+                <span
+                    class="bg-[var(--accent-yellow)] text-slate-900 text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full w-fit">Oportunidade
+                    Imperdível</span>
+                <h2 class="text-4xl md:text-6xl font-black leading-tight">Festival de Rações - Até 30% OFF</h2>
+                <p class="text-lg opacity-90 font-medium">As melhores marcas para o seu melhor amigo com descontos
+                    exclusivos e entrega expressa.</p>
+                <button
+                    class="bg-[var(--primary-color)] hover:brightness-110 text-white font-extrabold py-4 px-10 rounded-xl transition-all w-fit flex items-center gap-2 group/btn shadow-lg">
+                    Aproveitar Oferta
+                    <span
+                        class="material-symbols-outlined transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                </button>
+            </div>
+        </section>
+        <section>
+            <h3 class="text-xl font-bold mb-6 text-slate-800 dark:text-white flex items-center gap-2">
+                Navegue por Categoria <span class="w-12 h-1 bg-[var(--accent-yellow)] rounded-full"></span>
+            </h3>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-6">
+                <div class="flex flex-col items-center gap-3 group cursor-pointer">
+                    <div
+                        class="size-24 md:size-32 rounded-full border-4 border-white dark:border-slate-800 shadow-lg overflow-hidden transition-transform group-hover:-translate-y-2 group-hover:border-[var(--primary-color)]">
+                        <div class="w-full h-full bg-cover bg-center"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJC3AfRmlqITv3ie7VG1dW9Kw4zCu6uCZEhQ4UqKIWvdr1WJ7bSgocrpNRe-zevY-yT9pWtss_oYZT13dWB2Kn_SqtW286n8vJCju0zoQiA7ocPM0SatYI_smHoeoJdoDb28dHapE6CqCkDpwW50tlt-UV31qVj7KaWgkqB-bS8sqYSULCsvrzh3U7dNx_IRa1rxQP1zEiOd8pCWur4OJFKy1fD8Bny-8Bnr95iePYLOH4s8Z625kDb7thQ28FM1YImAZ7sO1Le0Zl");'>
+                        </div>
+                    </div>
+                    <span
+                        class="font-bold text-slate-700 dark:text-slate-300 group-hover:text-[var(--primary-color)] transition-colors">Cães</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 group cursor-pointer">
+                    <div
+                        class="size-24 md:size-32 rounded-full border-4 border-white dark:border-slate-800 shadow-lg overflow-hidden transition-transform group-hover:-translate-y-2 group-hover:border-[var(--primary-color)]">
+                        <div class="w-full h-full bg-cover bg-center"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCSERhiFf5goA4eNf5bZCTUDxQ3CNaZmwtLUUUJldzRhGOZjieobieKrlj3F_IN6i9tkDEN8GSHWI2qaFj7q_TCO0TQFa4MJpWhbdG3WFaB62gHZfiaVfFTDvMx1uTV8FGce6EhxOHbz5kcwg9OWC_4XGIBFH0xfESaMnvOeTVnuIST-2DYY8c0W5RfzL-Tmsk9RGSANpHLBymiuSe7jaNYoOjaXHDKmloYy7i8Eu8cJ_e6ughVdA8HS1AbCdaWsrN9Ide-nXI1XxLH");'>
+                        </div>
+                    </div>
+                    <span
+                        class="font-bold text-slate-700 dark:text-slate-300 group-hover:text-[var(--primary-color)] transition-colors">Gatos</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 group cursor-pointer">
+                    <div
+                        class="size-24 md:size-32 rounded-full border-4 border-white dark:border-slate-800 shadow-lg overflow-hidden transition-transform group-hover:-translate-y-2 group-hover:border-[var(--primary-color)]">
+                        <div class="w-full h-full bg-cover bg-center"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCw23vJtMvkh2HLc4qRIXsYSVdQQbRvyZ130u332OwK24nPqstK3ks4YKG55HGybW6F9KQgh3pg2PBejVRbZBHLKb2mxaxmjZPrSOw3DG6CI7yB80bH2blZXF9Jo_Q0mATmmfwhWg54Vuq0znrN48O5gvg1JAY-2rAcqQeAOZBX8o5k8KQgMGmHhlbAcu7hh1NRXYoomczXLfv01C-0dMb-AhEJNZg36ytvjKtD2aHN4RFPfgXMuFwSmqWKXRuUD7gnMUxGWnvPn1pH");'>
+                        </div>
+                    </div>
+                    <span
+                        class="font-bold text-slate-700 dark:text-slate-300 group-hover:text-[var(--primary-color)] transition-colors">Pássaros</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 group cursor-pointer">
+                    <div
+                        class="size-24 md:size-32 rounded-full border-4 border-white dark:border-slate-800 shadow-lg overflow-hidden transition-transform group-hover:-translate-y-2 group-hover:border-[var(--primary-color)]">
+                        <div class="w-full h-full bg-cover bg-center"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBxTysM4aFEMJne9ax1vWUonNqvSXXX8vQxmL7A2YlpauRMGPJtSsVHu71--c-SZqlulsnIy3Mrmh1fwQ7IiIHB5ExR3vPEy7aB4aiw_eEY7QfQ_bX_N3K6CfISaSOixc4WxGpPbwxpzL4GwaICE47aRKGFMNL-s9Piw2TYwlRFgGwWQIItN2imM-eL3RjkknMN3hk2EZ8hdYan4TCU0iY5jjfNFneMEu_4QnbdMx6cvfDRfUHtuo0rp27hScr4fr9cUr8kom8fKVhA");'>
+                        </div>
+                    </div>
+                    <span
+                        class="font-bold text-slate-700 dark:text-slate-300 group-hover:text-[var(--primary-color)] transition-colors">Peixes</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 group cursor-pointer">
+                    <div
+                        class="size-24 md:size-32 rounded-full border-4 border-white dark:border-slate-800 shadow-lg overflow-hidden transition-transform group-hover:-translate-y-2 group-hover:border-[var(--primary-color)]">
+                        <div class="w-full h-full bg-cover bg-center"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCFe8h82fqFAoyq9XmvlfSBGL3RJqUZ5dHpZjHRES--X6X53JNq6_98PvGZvH6R9yqPCQVIDqpni16PieMPqkGR9LyruNpkTOynsRkLpgRoivr6CgQFPpWaYEOY-sFZRXUYDTXS4igqBJSPiSKCdQwaJE_VS-KrTcPZiVw3Sr8UlDNoJ1SZDi-lPZOIOYwqppigjWjO9s4cLV1-GVYp7k63Goqf2F-lQdBBEHynwOs8jB-oWHCtnByhQVLxX5SxVNoworXuRKmbIjPz");'>
+                        </div>
+                    </div>
+                    <span
+                        class="font-bold text-slate-700 dark:text-slate-300 group-hover:text-[var(--primary-color)] transition-colors">Roedores</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 group cursor-pointer">
+                    <div
+                        class="size-24 md:size-32 rounded-full border-4 border-white dark:border-slate-800 shadow-lg overflow-hidden transition-transform group-hover:-translate-y-2 group-hover:border-[var(--primary-color)]">
+                        <div class="w-full h-full bg-cover bg-center"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA3nCk9QYWeL64Vg-CcAZh60yLO2-_nO-1oACT61pcjnayumZTj56SULxWjFFW31Py0rojBmQgm7vMKAeKwqzdz-xtlRZE2PxN-F0SqhbbXPuCKPvLvaUM53F8WHDOBrsxeVg34ci8lTqcAjYPE0UueiRjCDl80mY2P54uTCEiEAclp7MbQFVEEPrizi-2VFzth6gs3XZvFglEF2hDcZgXTeLRFDAIjqttRnvIDL42u0M7oP64xwVaHbOqgPWb3FtRSibrHlOq1hGQs");'>
+                        </div>
+                    </div>
+                    <span
+                        class="font-bold text-slate-700 dark:text-slate-300 group-hover:text-[var(--primary-color)] transition-colors">Répteis</span>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="text-2xl font-black text-slate-800 dark:text-white flex items-center gap-3">
+                    Ofertas Manhosas <span class="text-[var(--primary-color)]">🐾</span>
+                </h3>
+                <a class="text-[var(--primary-color)] font-bold hover:underline flex items-center gap-1" href="#">Ver
+                    todos <span class="material-symbols-outlined">chevron_right</span></a>
+            </div>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Produto 1 -->
+                <div data-product-card data-name="Ração Premier Formula Cães Adultos Raças Médias Frango 15kg"
+                    class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col group relative overflow-hidden">
+                    <div
+                        class="absolute top-4 left-4 z-10 bg-[var(--accent-yellow)] text-slate-900 text-[10px] font-black px-2 py-1 rounded-md uppercase">
+                        15% OFF</div>
+                    <button
+                        class="favorite-btn absolute top-4 right-4 z-10 text-slate-300 hover:text-[var(--primary-color)] transition-colors">
+                        <span class="material-symbols-outlined">favorite</span>
+                    </button>
+                    <a href="produto.html?name=Ra%C3%A7%C3%A3o+Premier+Formula+C%C3%A3es+Adultos+Ra%C3%A7as+M%C3%A9dias+Frango+15kg&price=246.41&discount=15&img=https://lh3.googleusercontent.com/aida-public/AB6AXuAwhpqwjmYCcvniTESy2fz50WcIvBoPcd12EwFft_1AEpd5kDMMfPt2SP2K37eamIxz0qLenV840riDcucHl-r_pOi6zdIGU3wDDPx2qFFnE43ZdzwuR7bKyQlfwXPCEFZPhoR8hVHbfR4Of5reQUdGfsehavd4rgIKjQ7tihydBh0nnZGUJYqqXLEdY6LvBZ9UOAmPSmW2SRj1OjXbkqn932ZRUp7wjdHOPz9YZE7tg2vb8wforDMDDu5-zGizbhc8LyLHhwEBSgEk"
+                        class="aspect-square mb-4 overflow-hidden rounded-xl block">
+                        <div class="w-full h-full bg-contain bg-center bg-no-repeat transition-transform group-hover:scale-110"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAwhpqwjmYCcvniTESy2fz50WcIvBoPcd12EwFft_1AEpd5kDMMfPt2SP2K37eamIxz0qLenV840riDcucHl-r_pOi6zdIGU3wDDPx2qFFnE43ZdzwuR7bKyQlfwXPCEFZPhoR8hVHbfR4Of5reQUdGfsehavd4rgIKjQ7tihydBh0nnZGUJYqqXLEdY6LvBZ9UOAmPSmW2SRj1OjXbkqn932ZRUp7wjdHOPz9YZE7tg2vb8wforDMDDu5-zGizbhc8LyLHhwEBSgEk");'>
+                        </div>
+                    </a>
+                    <div class="flex flex-col flex-1">
+                        <h4
+                            class="text-sm font-semibold text-slate-700 dark:text-slate-300 line-clamp-2 mb-2 group-hover:text-[var(--primary-color)] transition-colors">
+                            Ração Premier Formula Cães Adultos Raças Médias Frango - 15kg</h4>
+                        <div class="mt-auto">
+                            <span class="text-xs text-slate-400 line-through">R$ 289,90</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-xs font-bold text-slate-900 dark:text-white">R$</span>
+                                <span class="text-xl font-black text-[var(--primary-color)]">246,41</span>
+                            </div>
+                            <p class="text-[10px] text-slate-500 mb-4">ou 10x de R$ 24,64 s/ juros</p>
+                            <button
+                                onclick="Cart.add({name:'Ração Premier Formula Cães Adultos Raças Médias Frango 15kg',price:246.41,img:'https://lh3.googleusercontent.com/aida-public/AB6AXuAwhpqwjmYCcvniTESy2fz50WcIvBoPcd12EwFft_1AEpd5kDMMfPt2SP2K37eamIxz0qLenV840riDcucHl-r_pOi6zdIGU3wDDPx2qFFnE43ZdzwuR7bKyQlfwXPCEFZPhoR8hVHbfR4Of5reQUdGfsehavd4rgIKjQ7tihydBh0nnZGUJYqqXLEdY6LvBZ9UOAmPSmW2SRj1OjXbkqn932ZRUp7wjdHOPz9YZE7tg2vb8wforDMDDu5-zGizbhc8LyLHhwEBSgEk'})"
+                                class="w-full bg-[var(--primary-color)] hover:brightness-110 text-white font-bold py-2 rounded-xl transition-all flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-lg">shopping_cart</span> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div data-product-card data-name="Caixa de Areia Para Gatos Savic Nest Cinza"
+                    class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col group relative">
+                    <div
+                        class="absolute top-4 left-4 z-10 bg-[var(--accent-yellow)] text-slate-900 text-[10px] font-black px-2 py-1 rounded-md uppercase">
+                        10% OFF</div>
+                    <a href="produto.html?name=Caixa+de+Areia+Para+Gatos+Savic+Nest&price=107.10&discount=10&img=https://lh3.googleusercontent.com/aida-public/AB6AXuAauSAWCjLS8c7-O0M35YT6uYnoPcCLeCWUm-kmeuhgs8sVTtfCkgfNak27pGvugTaufz6NjX02KYKMr_pMff6RM0lM1uzHVx-hkk3T7zVC7TIzNWDFNtiGZQBC9-4suY7quRswWfl03wqwhmY3CinJDFlOvf6PY88s2HTUOClezJKP0j174iJ29VI5lFyz0mouVnzOmSByPSOLKFaa5lZqwTSEBq0zq_cfcBZ0O2n4Bcij1atXxEsMVxZP0t6u8zEPrxLw_Rkp5E7k"
+                        class="aspect-square mb-4 overflow-hidden rounded-xl block">
+                        <div class="w-full h-full bg-contain bg-center bg-no-repeat transition-transform group-hover:scale-110"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAauSAWCjLS8c7-O0M35YT6uYnoPcCLeCWUm-kmeuhgs8sVTtfCkgfNak27pGvugTaufz6NjX02KYKMr_pMff6RM0lM1uzHVx-hkk3T7zVC7TIzNWDFNtiGZQBC9-4suY7quRswWfl03wqwhmY3CinJDFlOvf6PY88s2HTUOClezJKP0j174iJ29VI5lFyz0mouVnzOmSByPSOLKFaa5lZqwTSEBq0zq_cfcBZ0O2n4Bcij1atXxEsMVxZP0t6u8zEPrxLw_Rkp5E7k");'>
+                        </div>
+                    </a>
+                    <div class="flex flex-col flex-1">
+                        <h4 class="text-sm font-semibold text-slate-700 dark:text-slate-300 line-clamp-2 mb-2">Caixa de
+                            Areia Para Gatos Savic Nest - Cinza</h4>
+                        <div class="mt-auto">
+                            <span class="text-xs text-slate-400 line-through">R$ 119,00</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-xs font-bold text-slate-900 dark:text-white">R$</span>
+                                <span class="text-xl font-black text-[var(--primary-color)]">107,10</span>
+                            </div>
+                            <p class="text-[10px] text-slate-500 mb-4">ou 3x de R$ 35,70 s/ juros</p>
+                            <button
+                                onclick="Cart.add({name:'Caixa de Areia Para Gatos Savic Nest Cinza',price:107.10,img:'https://lh3.googleusercontent.com/aida-public/AB6AXuAauSAWCjLS8c7-O0M35YT6uYnoPcCLeCWUm-kmeuhgs8sVTtfCkgfNak27pGvugTaufz6NjX02KYKMr_pMff6RM0lM1uzHVx-hkk3T7zVC7TIzNWDFNtiGZQBC9-4suY7quRswWfl03wqwhmY3CinJDFlOvf6PY88s2HTUOClezJKP0j174iJ29VI5lFyz0mouVnzOmSByPSOLKFaa5lZqwTSEBq0zq_cfcBZ0O2n4Bcij1atXxEsMVxZP0t6u8zEPrxLw_Rkp5E7k'})"
+                                class="w-full bg-[var(--primary-color)] hover:brightness-110 text-white font-bold py-2 rounded-xl transition-all flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-lg">shopping_cart</span> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div data-product-card data-name="Antipulgas e Carrapatos Bravecto para Cães até 10kg"
+                    class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col group relative">
+                    <div
+                        class="absolute top-4 left-4 z-10 bg-[var(--accent-yellow)] text-slate-900 text-[10px] font-black px-2 py-1 rounded-md uppercase">
+                        20% OFF</div>
+                    <a href="produto.html?name=Antipulgas+Bravecto+C%C3%A3es+ate+10kg&price=156.00&discount=20&img=https://lh3.googleusercontent.com/aida-public/AB6AXuCnI1hkVg3nJl_3kr0aHH6t-u2qriOtzSrlYXhl6b_2pxgEpbGKrNNoH13wX09nELtjAEwN67-6Ncm7CSu8HGy19QMHtAXrLcIv_TgjhipklsS9WHvUGmLGVviT_nvy5Ic6ImvbEhT9SPYpT0LpGwZBg-AirRoFEIqZAtTuFREsEQm4cmriNuRTqKxJslQtgaBfsae5jP-oybG_jbDOE5QTl_lREr3TCRcEjl-1GKIzTmoZ1CsCLNqt-bgP3e5VxRJPbso9L1psr8ae"
+                        class="aspect-square mb-4 overflow-hidden rounded-xl block">
+                        <div class="w-full h-full bg-contain bg-center bg-no-repeat transition-transform group-hover:scale-110"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCnI1hkVg3nJl_3kr0aHH6t-u2qriOtzSrlYXhl6b_2pxgEpbGKrNNoH13wX09nELtjAEwN67-6Ncm7CSu8HGy19QMHtAXrLcIv_TgjhipklsS9WHvUGmLGVviT_nvy5Ic6ImvbEhT9SPYpT0LpGwZBg-AirRoFEIqZAtTuFREsEQm4cmriNuRTqKxJslQtgaBfsae5jP-oybG_jbDOE5QTl_lREr3TCRcEjl-1GKIzTmoZ1CsCLNqt-bgP3e5VxRJPbso9L1psr8ae");'>
+                        </div>
+                    </a>
+                    <div class="flex flex-col flex-1">
+                        <h4 class="text-sm font-semibold text-slate-700 dark:text-slate-300 line-clamp-2 mb-2">
+                            Antipulgas e Carrapatos Bravecto para Cães até 10kg</h4>
+                        <div class="mt-auto">
+                            <span class="text-xs text-slate-400 line-through">R$ 195,00</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-xs font-bold text-slate-900 dark:text-white">R$</span>
+                                <span class="text-xl font-black text-[var(--primary-color)]">156,00</span>
+                            </div>
+                            <p class="text-[10px] text-slate-500 mb-4">ou 5x de R$ 31,20 s/ juros</p>
+                            <button
+                                onclick="Cart.add({name:'Antipulgas e Carrapatos Bravecto para Cães até 10kg',price:156.00,img:'https://lh3.googleusercontent.com/aida-public/AB6AXuCnI1hkVg3nJl_3kr0aHH6t-u2qriOtzSrlYXhl6b_2pxgEpbGKrNNoH13wX09nELtjAEwN67-6Ncm7CSu8HGy19QMHtAXrLcIv_TgjhipklsS9WHvUGmLGVviT_nvy5Ic6ImvbEhT9SPYpT0LpGwZBg-AirRoFEIqZAtTuFREsEQm4cmriNuRTqKxJslQtgaBfsae5jP-oybG_jbDOE5QTl_lREr3TCRcEjl-1GKIzTmoZ1CsCLNqt-bgP3e5VxRJPbso9L1psr8ae'})"
+                                class="w-full bg-[var(--primary-color)] hover:brightness-110 text-white font-bold py-2 rounded-xl transition-all flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-lg">shopping_cart</span> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div data-product-card data-name="Mix de Sementes Calopsita e Pássaros Silvestres 500g"
+                    class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col group relative">
+                    <div
+                        class="absolute top-4 left-4 z-10 bg-[var(--accent-yellow)] text-slate-900 text-[10px] font-black px-2 py-1 rounded-md uppercase">
+                        15% OFF</div>
+                    <a href="produto.html?name=Mix+de+Sementes+Calopsita+e+P%C3%A1ssaros+Silvestres+500g&price=21.16&discount=15&img=https://lh3.googleusercontent.com/aida-public/AB6AXuBv7wo4XjU6hiKNd_05TPdG_gqCU8roLu4Url14XF8jOqObiCkfKwsbEwZYLolI2tftJ6RFDBuydyNCQPcW2_ojFQvynCINenyz5Hff8XN7lP5bVLR6AOOtxVVmY23Q0ZXRaVw6YgwL5kVI0VCeRdixYIDVaN-S1lu_LWwm5Hb7NMCTUZjkL6uskYSGezIT0D-AaVrfIt8w837AcbC_bROn6y1WgoReJOIKZTsMw-cAGqvv3LR51A2wdYiXgG3caEkckrwJtWNGAPcW"
+                        class="aspect-square mb-4 overflow-hidden rounded-xl block">
+                        <div class="w-full h-full bg-contain bg-center bg-no-repeat transition-transform group-hover:scale-110"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBv7wo4XjU6hiKNd_05TPdG_gqCU8roLu4Url14XF8jOqObiCkfKwsbEwZYLolI2tftJ6RFDBuydyNCQPcW2_ojFQvynCINenyz5Hff8XN7lP5bVLR6AOOtxVVmY23Q0ZXRaVw6YgwL5kVI0VCeRdixYIDVaN-S1lu_LWwm5Hb7NMCTUZjkL6uskYSGezIT0D-AaVrfIt8w837AcbC_bROn6y1WgoReJOIKZTsMw-cAGqvv3LR51A2wdYiXgG3caEkckrwJtWNGAPcW");'>
+                        </div>
+                    </a>
+                    <div class="flex flex-col flex-1">
+                        <h4 class="text-sm font-semibold text-slate-700 dark:text-slate-300 line-clamp-2 mb-2">Mix de
+                            Sementes Calopsita e Pássaros Silvestres - 500g</h4>
+                        <div class="mt-auto">
+                            <span class="text-xs text-slate-400 line-through">R$ 24,90</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-xs font-bold text-slate-900 dark:text-white">R$</span>
+                                <span class="text-xl font-black text-[var(--primary-color)]">21,16</span>
+                            </div>
+                            <p class="text-[10px] text-slate-500 mb-4">À vista no PIX</p>
+                            <button
+                                onclick="Cart.add({name:'Mix de Sementes Calopsita e Pássaros Silvestres 500g',price:21.16,img:'https://lh3.googleusercontent.com/aida-public/AB6AXuBv7wo4XjU6hiKNd_05TPdG_gqCU8roLu4Url14XF8jOqObiCkfKwsbEwZYLolI2tftJ6RFDBuydyNCQPcW2_ojFQvynCINenyz5Hff8XN7lP5bVLR6AOOtxVVmY23Q0ZXRaVw6YgwL5kVI0VCeRdixYIDVaN-S1lu_LWwm5Hb7NMCTUZjkL6uskYSGezIT0D-AaVrfIt8w837AcbC_bROn6y1WgoReJOIKZTsMw-cAGqvv3LR51A2wdYiXgG3caEkckrwJtWNGAPcW'})"
+                                class="w-full bg-[var(--primary-color)] hover:brightness-110 text-white font-bold py-2 rounded-xl transition-all flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-lg">shopping_cart</span> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Mensagem busca vazia -->
+            <div id="search-empty" class="hidden col-span-4 text-center py-16 text-slate-400">
+                <span class="material-symbols-outlined text-5xl block mb-2">search_off</span>
+                <p class="font-semibold">Nenhum produto encontrado para sua busca.</p>
+            </div>
+        </section>
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div
+                class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer border-2 border-transparent hover:border-[var(--accent-yellow)] transition-all">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                    style='background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuC3UWeh8Bo7Up60HWOWizQqpIg0rZqHSDTPYhkGm4-_po3YcSKgw0WTjFUBozyNtcCJUiBcJgFgr0F25RVUPajkzDaP6Hz1Ed8-72usOCS1TIbXfwQU923W0eJKd3_ULkk12V6y_-HOKkeEFryaqTfgeC86zKCsejhILycvcWnSUXoI9wAzMYoB2ISLBXhQ7JtBK9pdDEOo9LN22bPPN8Y2PtOFBXYhp-G1cTvweRkonLYjG2GZxdC9FyLur0rD-L8ZvJmycPLvpbD-");'>
+                </div>
+                <div class="absolute inset-0 flex flex-col justify-center p-8 text-white">
+                    <h4 class="text-2xl font-black mb-2">Farmácia Pet</h4>
+                    <p class="text-sm opacity-90 max-w-[200px] mb-4">Tudo para a saúde do seu pet em um só lugar.</p>
+                    <button
+                        class="bg-[var(--accent-yellow)] text-slate-900 font-bold py-2 px-6 rounded-lg w-fit text-sm">Confira</button>
+                </div>
+            </div>
+            <div
+                class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer border-2 border-[var(--primary-color)]/20 hover:border-[var(--primary-color)] transition-all">
+                <div class="absolute inset-0 bg-[var(--primary-color)]/5"></div>
+                <div class="absolute inset-0 flex flex-col justify-center p-8">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="material-symbols-outlined text-[var(--primary-color)]">verified</span>
+                        <h4 class="text-2xl font-black text-slate-800 dark:text-white">Assinatura Bichinho Manhoso</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 max-w-[280px] mb-4">Receba seus produtos
+                        favoritos com 15% de desconto fixo e brinde mensal.</p>
+                    <button
+                        class="bg-[var(--primary-color)] text-white font-bold py-2 px-6 rounded-lg w-fit text-sm shadow-md">Assinar
+                        Agora</button>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h3 class="text-center text-lg font-bold text-slate-500 dark:text-slate-400 mb-8 uppercase tracking-widest">
+                As Melhores Marcas</h3>
+            <div
+                class="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="h-10 w-24 bg-contain bg-no-repeat bg-center"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCGk1AeNVH_2LBeM7Th_3fI2p539X3s4pyyDrgZsUFQGu8V8Jgze7OQT6heIf9LLzfrU-OVWondbnufaOF9BweganPzPzDth7EA2sxlX8b5sEt-gIn9fEBhSlx4l1YneMWVt_SbErUispt9sHjGP_ZMA0ecr7ZcwWmXOcOIBviJz8XqyLBVXQyGyMVNap2OWddjrwWHHkSgWC31cILxeW6ZU5WtlcFyDycYD3MBc1_mRjwhVh6eicrl9m7IlDovfk1Wcl5GW6r5zDPm");'>
+                </div>
+                <div class="h-10 w-24 bg-contain bg-no-repeat bg-center"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCie1j0l31Ufgz7c0poHHfpWigY4RSH62tA2615LdDCDgPPeoIlua9bOYx6zpA8VxHguzPMM8wFlH8REfMicw27YXyWKlsff3P6-pjwaQrVb21HWE8nTcXNWjd582hogh7_473oRtMPK77zCA6Qohj_MrY-uyXnzwcscXVrMiC-ZoeQdHUkHx0KBt7WzqXOT7tiuD2eHkusGTHs6mUIANEycJ7nGA8FMLHVmP1I9spmLlEeKp5iQvltMDSFGa-j_kycf7_ZZXy-86Go");'>
+                </div>
+                <div class="h-10 w-24 bg-contain bg-no-repeat bg-center"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAt11C1S8pr1dnD4eK7mxLzV8k8avRnzQYSATlUte-CkOw1EgUY0ydS1ACoOX9puCwVeROK7ohi4ijWRAAkAXW9nIUoy_u_5NUezcj_kparAebAM-k6GM-2PkGcNf2siezJswTOPtT1JVWADePDBU6xaBbtkaGyRq2MgG-H4zOqyyS3DABFHRhUeyVKJgegGBw-r08D96i5idjbipsrES58DmW4wxiqSDRO_zDZCsMJRtrkAVVuj-69hIuDlxUvJVr-vL2yEGNZpOve");'>
+                </div>
+                <div class="h-10 w-24 bg-contain bg-no-repeat bg-center"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBicuUUQB9ixRJFnpBRHYhKoaoxF3oAXVOcFyNUgaCoPKynKbg6zlInEDcZ_2W7H__38ZnuO2pHi8I314HXU_Q5nzbAQY9ntLaQakJCqZwzCyduUvKOXYtxUzA5tN3upA2yL2MH09qqFFZZA5UqyEJuRpnidss7KWLdmR18OIfFUGuF6af18TVMBt4JIH4kCE-YLZEFwi---oxjvrXbteMZ0n3YjOCv0KGYlSCxikPorQ0veDwGnRBt5n8bLb1EcMNeC70bj4KHOfPd");'>
+                </div>
+                <div class="h-10 w-24 bg-contain bg-no-repeat bg-center"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBFXaiazAWtder403RGQI_w4w8oA3D-r2UU7HpYafqfFChYurCnnTzkMsKny2rsk08Rrd3NSoYNtXk4lXhxxCiVA0wn6hsC8Dp0CGuIaGktjamoXxey8gAb8_AsDv4N1_32sqmzvzayfCK7ZuCEtvJhe-BE_I6BdbVnTDQskAoveyEQY1MW2Ukq-GlbRZPCP5GgN57EyLnw6a4uscaMviwykV_aPet4ih2ogpIaCIhq9JiKdSyZqgEqZPB-vktWjaaE4iOvUrC0uYgZ");'>
+                </div>
+            </div>
+        </section>
+        <section
+            class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 py-10 border-y border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-[var(--primary-color)] text-3xl">local_shipping</span>
+                <div>
+                    <p class="font-bold text-sm leading-tight text-slate-800 dark:text-white">Entrega Rápida</p>
+                    <p class="text-xs text-slate-500">Em até 24h na sua casa</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-[var(--primary-color)] text-3xl">credit_card</span>
+                <div>
+                    <p class="font-bold text-sm leading-tight text-slate-800 dark:text-white">Até 10x s/ Juros</p>
+                    <p class="text-xs text-slate-500">Nos cartões de crédito</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-[var(--primary-color)] text-3xl">verified_user</span>
+                <div>
+                    <p class="font-bold text-sm leading-tight text-slate-800 dark:text-white">Compra Segura</p>
+                    <p class="text-xs text-slate-500">Site 100% criptografado</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-[var(--primary-color)] text-3xl">medical_services</span>
+                <div>
+                    <p class="font-bold text-sm leading-tight text-slate-800 dark:text-white">Suporte Veterinário</p>
+                    <p class="text-xs text-slate-500">Tire suas dúvidas online</p>
+                </div>
+            </div>
+        </section>
+        <section
+            class="bg-[var(--primary-color)]/10 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8 border border-[var(--primary-color)]/20">
+            <div class="flex-1 space-y-2 text-center md:text-left">
+                <h3 class="text-2xl font-black text-slate-800 dark:text-white">Novidades e Ofertas no seu e-mail</h3>
+                <p class="text-slate-600 dark:text-slate-400">Receba cupons de desconto e dicas exclusivas para o seu
+                    pet.</p>
+            </div>
+            <div class="flex w-full md:w-auto gap-2">
+                <input
+                    class="flex-1 md:w-80 rounded-xl border-none bg-white dark:bg-slate-800 py-3 px-4 focus:ring-2 focus:ring-[var(--primary-color)]"
+                    placeholder="Seu melhor e-mail" type="email" />
+                <button
+                    class="bg-[var(--primary-color)] text-white font-bold px-8 py-3 rounded-xl hover:brightness-110 transition-all shadow-md">Cadastrar</button>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-white dark:bg-slate-900 pt-16 pb-8 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 mb-16">
+                <div class="col-span-2 lg:col-span-2 space-y-6">
+                    <img src="logo.png" alt="Bichinho Manhoso" class="h-20 w-auto object-contain" />
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-sm">
+                        Centro Veterinário e Pet Shop em Gurupi - TO. Cuidamos do seu pet com amor, qualidade e
+                        dedicação.
+                    </p>
+                    <div class="flex gap-4">
+                        <a class="size-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-[var(--primary-color)] hover:text-white transition-all"
+                            href="https://www.facebook.com/bichinhoamanhoso" target="_blank" rel="noopener">
+                            <span class="material-symbols-outlined text-xl">social_leaderboard</span>
+                        </a>
+                        <a class="size-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-[var(--primary-color)] hover:text-white transition-all"
+                            href="https://www.instagram.com/bichinhoamanhoso" target="_blank" rel="noopener">
+                            <span class="material-symbols-outlined text-xl">camera</span>
+                        </a>
+                        <a class="size-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-[var(--primary-color)] hover:text-white transition-all"
+                            href="https://wa.me/556333161008" target="_blank" rel="noopener">
+                            <span class="material-symbols-outlined text-xl">chat</span>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-bold text-slate-800 dark:text-white mb-6">Institucional</h5>
+                    <ul class="space-y-4 text-sm text-slate-500">
+                        <li><a class="hover:text-[var(--primary-color)] transition-colors" href="#">Sobre Nós</a></li>
+                        <li><a class="hover:text-[var(--primary-color)] transition-colors" href="#">Nossas Lojas</a>
+                        </li>
+                        <li><a class="hover:text-[var(--primary-color)] transition-colors" href="#">Trabalhe Conosco</a>
+                        </li>
+                        <li><a class="hover:text-[var(--primary-color)] transition-colors" href="#">Políticas de
+                                Privacidade</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-slate-800 dark:text-white mb-6">Ajuda</h5>
+                    <ul class="space-y-4 text-sm text-slate-500">
+                        <li><a class="hover:text-[var(--primary-color)] transition-colors" href="#">Central de
+                                Atendimento</a></li>
+                        <li><a class="hover:text-[var(--primary-color)] transition-colors" href="#">Entregas e
+                                Prazos</a></li>
+                        <li><a class="hover:text-[var(--primary-color)] transition-colors" href="#">Trocas e
+                                Devoluções</a></li>
+                        <li><a class="hover:text-[var(--primary-color)] transition-colors" href="#">Meus Pedidos</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-slate-800 dark:text-white mb-6">Contato</h5>
+                    <ul class="space-y-4 text-sm text-slate-500">
+                        <li class="flex items-start gap-2">
+                            <span
+                                class="material-symbols-outlined text-[var(--primary-color)] text-lg flex-shrink-0">location_on</span>
+                            <span>Av. Maranhão, Setor Central<br />Gurupi - TO, CEP 77410-020</span>
+                        </li>
+                        <li class="flex items-center gap-2 font-medium">
+                            <span class="material-symbols-outlined text-[var(--primary-color)] text-lg">call</span>
+                            <a href="tel:+556333161008" class="hover:text-[var(--primary-color)] transition-colors">(63)
+                                3316-1008</a>
+                        </li>
+                        <li class="flex items-center gap-2 font-medium">
+                            <span class="material-symbols-outlined text-[var(--primary-color)] text-lg">chat</span>
+                            <a href="https://wa.me/556333161008" target="_blank" rel="noopener"
+                                class="hover:text-[var(--primary-color)] transition-colors">WhatsApp</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[var(--primary-color)] text-lg">schedule</span>
+                            Seg - Sáb: 08h - 18h
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-200 dark:border-slate-800 text-center">
+                <p class="text-[11px] text-slate-400 leading-relaxed uppercase tracking-tighter">
+                    BICHINHO MANHOSO LTDA — CNPJ: 13.572.182/0001-25 — Av. Maranhão, 2289, Setor Central, Gurupi - TO,
+                    CEP 77410-020<br />
+                    Tel.: (63) 3316-1008 — Os preços e condições são válidos apenas para compras no site. Fotos
+                    meramente ilustrativas.
+                </p>
+                <p class="mt-4 text-[10px] text-slate-500">© 2026 Bichinho Manhoso. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
